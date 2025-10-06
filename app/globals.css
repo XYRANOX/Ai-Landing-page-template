@@ -1,0 +1,157 @@
+@import "tailwindcss";
+
+
+@layer components {
+    .center {
+        @apply flex justify-center items-center
+    }
+
+    .between {
+        @apply flex justify-between items-center
+    }
+
+    .col {
+        @apply flex flex-col
+    }
+
+    .col-center {
+        @apply flex flex-col items-center
+    }
+}
+
+/* Fade from top */
+.animate-fadeInTop {
+  opacity: 0;
+  transform: translateY(-20px);
+  animation: fadeInTop 0.8s ease-out forwards;
+}
+@keyframes fadeInTop {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Fade from bottom */
+.animate-fadeInBottom {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInBottom 0.8s ease-out forwards;
+}
+@keyframes fadeInBottom {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Fade from left */
+.animate-fadeInLeft {
+  opacity: 0;
+  transform: translateX(-20px);
+  animation: fadeInLeft 0.8s ease-out forwards;
+}
+@keyframes fadeInLeft {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* Fade from right */
+.animate-fadeInRight {
+  opacity: 0;
+  transform: translateX(20px);
+  animation: fadeInRight 0.8s ease-out forwards;
+}
+@keyframes fadeInRight {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.animate-lineGrow {
+  transform-origin: top;
+  animation: lineGrow 0.6s ease-out forwards;
+}
+
+@keyframes lineGrow {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes spin-clockwise {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Anticlockwise spin */
+@keyframes spin-anticlockwise {
+  0% {
+    transform: rotate(360deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+/* Utility classes */
+.animate-spin-clockwise {
+  animation: spin-clockwise 5s linear infinite;
+}
+
+.animate-spin-anticlockwise {
+  animation: spin-anticlockwise 5s linear infinite;
+}
+
+@keyframes riseLoop {
+  0%   { transform: translateY(100%); }
+  100% { transform: translateY(-100%); } 
+}
+
+.rise-loop {
+  animation: riseLoop 2s linear infinite;
+}
+
+/* global.css */
+@keyframes growLoop {
+  0% {
+    transform: scaleY(0);
+  }
+  100% {
+    transform: scaleY(1);
+  }
+}
+
+.grow-loop {
+  transform-origin: bottom;
+  animation: growLoop linear infinite;
+}
+@keyframes growShrink {
+          0% {
+            transform: translateX(-50%) scaleX(0);
+          }
+          50% {
+            transform: translateX(-50%) scaleX(1);
+          }
+          100% {
+            transform: translateX(-50%) scaleX(0);
+          }
+        }
+        .animate-growShrink {
+          animation: growShrink 2s infinite ease-in-out;
+        }
+
+        @keyframes gradient {
+  0% {
+    background-position: 0% center;
+  }
+  100% {
+    background-position: -200% center;
+  }
+}
+
+.animate-gradient {
+  animation: gradient 3s linear infinite;
+}
